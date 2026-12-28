@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhytoLab — Plant Pathology Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background-color: #071f17;
+      background-image:
+        radial-gradient(rgba(22, 163, 74, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(245, 158, 11, 0.08) 1px, #071f17 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #ecfdf5;
+    }
+    .glass-card {
+      background: rgba(15, 61, 46, 0.62);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-emerald-800/60 bg-emerald-950/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-amber-500 flex items-center justify-center text-emerald-950 font-extrabold text-xl shadow-lg">
+          🌿
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white">Phyto<span class="text-amber-400">Lab</span></h1>
+          <p class="text-xs text-emerald-300/80">Plant Pathology Visual Study Hub • Final Year</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="switchTab('cards')" id="tab-cards" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-emerald-950 transition">Disease Cards</button>
+        <button onclick="switchTab('biology')" id="tab-biology" class="px-4 py-2 rounded-xl text-sm font-semibold text-emerald-200 hover:bg-emerald-800/60 transition">Biology & Conidia</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Hero -->
+    <section class="glass-card rounded-3xl p-6 md:p-8 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Final Year • Alternaria Leaf Spot Lecture
+        </span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-2">
+          Learn Plant Pathology with <span class="text-emerald-400">Real Field Photos</span>
+        </h2>
+        <p class="text-emerald-100/80 max-w-2xl text-sm md:text-base">
+          প্রতিটি সায়েন্টিফিক নামের পাশে <strong>🔊</strong> বাটনে ক্লিক করে সঠিক উচ্চারণ শুনুন এবং আসল ফিল্ড ও মাইক্রোস্কোপি ছবি দেখে রোগ চিনুন।
+        </p>
+      </div>
+      <div class="flex gap-3 text-center shrink-0">
+        <div class="bg-emerald-950/70 border border-emerald-700/40 rounded-2xl px-5 py-3">
+          <div class="text-2xl font-extrabold text-amber-400">2</div>
+          <div class="text-xs text-emerald-300">Main Diseases</div>
+        </div>
+        <div class="bg-emerald-950/70 border border-emerald-700/40 rounded-2xl px-5 py-3">
+          <div class="text-2xl font-extrabold text-emerald-400">3</div>
+          <div class="text-xs text-emerald-300">Real Photos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Disease Cards -->
+    <section id="section-cards">
+      <div class="grid md:grid-cols-2 gap-6" id="disease-grid"></div>
+    </section>
+
+    <!-- Tab 2: Biology & Microscopy -->
+    <section id="section-biology" class="hidden">
+      <div class="glass-card rounded-3xl overflow-hidden grid md:grid-cols-2">
+        <div class="bg-emerald-950 relative min-h-[280px]">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa75PZU3_XkG0bnceuOYMioJWLSTV7p1NLhAtVR5BreCwRaqJKF_ATQRs&s=10"
+            alt="Microscopic conidia of Alternaria solani"
+            class="w-full h-full object-cover"
+          />
+          <span class="absolute bottom-3 left-3 bg-black/70 text-emerald-200 text-xs px-3 py-1 rounded-full">
+            Microscopy: Long-beaked muriform conidia (Alternaria solani)
+          </span>
+        </div>
+        <div class="p-6 md:p-8 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-2xl font-bold text-white italic">Alternaria <span class="not-italic text-sm font-normal text-amber-300">(al-ter-NAIR-ee-uh)</span></h3>
+            <button onclick="speak('Alternaria')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-sm font-semibold">🔊 Listen</button>
+          </div>
+          <ul class="space-y-2 text-sm text-emerald-100/90 list-disc pl-5">
+            <li><strong>Nutrition:</strong> Necrotrophic — kills host cells first using toxins (<em>alternaric acid, solanapyrone, alternariol</em>), causing the yellow halo.</li>
+            <li><strong>Conidia Structure:</strong> Large, dark brown, club/grenade-shaped, <strong>beaked</strong> with <strong>muriform septation</strong> (both longitudinal & transverse walls like a brick wall).</li>
+            <li><strong>Epidemiology:</strong> Polycyclic disease (5–7 day cycle), wind-dispersed (anemochorous), thrives in 24–29°C with alternating wet and dry weather.</li>
+            <li><strong>Host Stress Rule:</strong> Older, heavily fruiting, or nitrogen-deficient plants are most susceptible.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-[#0b2e22] border border-emerald-500/30">
+      <div class="relative h-64 bg-emerald-950">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/70 text-white font-bold hover:bg-red-600 transition">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-title" class="text-2xl font-extrabold text-white"></h3>
+          <div class="flex items-center gap-2 mt-1 flex-wrap">
+            <span id="modal-sci" class="italic text-emerald-300 font-medium"></span>
+            <span id="modal-phonetic" class="text-xs text-amber-300"></span>
+            <button id="modal-speak" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold hover:bg-amber-500/30">🔊 Listen</button>
+          </div>
+        </div>
+        <div class="space-y-3 text-sm text-emerald-100/90" id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DISEASES = [
+      {
+        name: "Early Blight of Potato",
+        sciName: "Alternaria solani",
+        phonetic: "al-ter-NAIR-ee-uh so-LAH-nye",
+        photoUrl: "https://vegpath.plantpath.wisc.edu/wp-content/uploads/sites/342/2023/11/potato-early-blight-leaves.jpg",
+        credit: "UW–Madison Vegetable Pathology",
+        tags: ["Solanaceae", "24–29°C", "Target Spot"],
+        symptoms: "Small, dark-brown to black spots appear first on older, lower leaves. Lesions develop concentric rings ('target spot') surrounded by a yellow halo. Stems may get sunken lens-shaped spots; tubers show leathery/corky spots.",
+        conditions: "24–29°C temperature, alternating wet and dry weather, free water (dew/rain) for germination.",
+        management: "Crop rotation with non-host, destroy infected debris, maintain balanced nutrition. Spray Mancozeb (Indofil M-45 / Dithane M-45), Azoxystrobin (Amistar), Difenoconazole (Score), or Sectin every 10–14 days. Biocontrol: Bacillus subtilis or Trichoderma viride; garlic/neem extract."
+      },
+      {
+        name: "Alternaria Leaf Spot of Broccoli",
+        sciName: "Alternaria brassicae & A. brassicicola",
+        phonetic: "BRASS-ih-see / brass-ih-SICK-oh-luh",
+        photoUrl: "https://www.vegetables.cornell.edu/files/2018/08/IMG_1014-tll0hb.jpg",
+        credit: "Cornell Vegetables",
+        tags: ["Coal Crop", "20–25°C", "Black Spot"],
+        symptoms: "Round dark spots with concentric rings and yellow edge on older leaves. Long dark streaks on stems/petioles. Brown-black spots on florets (reduces market value). Damping-off in seedlings.",
+        conditions: "20–25°C warm weather, above 90% humidity, 9–12 hours leaf wetness, dense planting & excess nitrogen.",
+        management: "Certified seed, 2–3 year rotation with cereals/legumes, remove wild mustard weeds. Seed treatment: hot water (50°C for 25–30 min) or Thiram/Captan (2–3 g/kg). Spray Mancozeb 0.25%, Chlorothalonil 0.2%, or Iprodione 0.2% every 10–15 days."
+      }
+    ];
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('disease-grid');
+      grid.innerHTML = DISEASES.map((d, i) => `
+        <article class="glass-card rounded-3xl overflow-hidden flex flex-col transition duration-300">
+          <div class="relative h-56 bg-emerald-950 overflow-hidden">
+            <img src="${d.photoUrl}" alt="${d.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute bottom-2 right-2 bg-black/65 text-emerald-100 text-[11px] px-2.5 py-1 rounded-full">${d.credit}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap gap-2 mb-2">
+                ${d.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">${t}</span>`).join('')}
+              </div>
+              <h3 class="text-xl font-extrabold text-white">${d.name}</h3>
+              <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <span class="italic text-emerald-300 text-sm">${d.sciName}</span>
+                <button onclick="speak('${d.sciName.replace('&', 'and')}')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-semibold hover:bg-amber-500/30">🔊 Listen</button>
+              </div>
+              <p class="text-xs text-amber-200/80 mt-1">Pronunciation: ${d.phonetic}</p>
+              <p class="text-sm text-emerald-100/80 mt-3 line-clamp-3">${d.symptoms}</p>
+            </div>
+            <button onclick="openModal(${i})" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm transition">
+              View Full Symptoms & Management
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(index) {
+      const d = DISEASES[index];
+      document.getElementById('modal-img').src = d.photoUrl;
+      document.getElementById('modal-title').textContent = d.name;
+      document.getElementById('modal-sci').textContent = d.sciName;
+      document.getElementById('modal-phonetic').textContent = `(${d.phonetic})`;
+      document.getElementById('modal-speak').onclick = () => speak(d.sciName.replace('&', 'and'));
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-emerald-950/60 p-4 rounded-xl border border-emerald-700/40">
+          <h4 class="font-bold text-amber-300 mb-1">Symptoms</h4>
+          <p>${d.symptoms}</p>
+        </div>
+        <div class="bg-emerald-950/60 p-4 rounded-xl border border-emerald-700/40">
+          <h4 class="font-bold text-emerald-300 mb-1">Favorable Conditions</h4>
+          <p>${d.conditions}</p>
+        </div>
+        <div class="bg-emerald-950/60 p-4 rounded-xl border border-emerald-700/40">
+          <h4 class="font-bold text-emerald-300 mb-1">Management (Bangladesh Context)</h4>
+          <p>${d.management}</p>
+        </div>
+      `;
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('section-cards').classList.toggle('hidden', tab !== 'cards');
+      document.getElementById('section-biology').classList.toggle('hidden', tab !== 'biology');
+      document.getElementById('tab-cards').className = tab === 'cards'
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-emerald-950 transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold text-emerald-200 hover:bg-emerald-800/60 transition';
+      document.getElementById('tab-biology').className = tab === 'biology'
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-emerald-950 transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold text-emerald-200 hover:bg-emerald-800/60 transition';
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
